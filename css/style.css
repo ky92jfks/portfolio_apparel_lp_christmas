@@ -1,0 +1,1011 @@
+@charset "UTF-8";
+
+:root {
+  --color-green: #36422C;
+  --color-beige: #FFF3E2;
+  --color-red: #A51611;
+
+  --font-jp: 'Zen Kaku Gothic New', sans-serif;
+  --font-deco: 'Princess Sofia', cursive;
+  --font-en: 'Roboto', sans-serif;
+  --font-footer: 'Crimson Text', serif;
+}
+
+/* =========================================
+   Reset & Base
+========================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  /* ラバーバンド効果 (上下のバウンス(引っ張られる動き)) を無効化 */
+  overscroll-behavior-y: none;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: auto; /* jQueryでスムーススクロール制御 */
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-green);
+  color: var(--color-beige);
+  font-family: var(--font-jp);
+  font-size: 1rem; /* 16px */
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: bottom;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul, ol, dl, dd, dt, p, h1, h2 {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* =========================================
+   共通ボタン（ONLINE STORE）
+========================================= */
+.btn-store {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-red);
+  color: var(--color-beige);
+  font-family: var(--font-en);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  padding: 4px 16px;
+  border-radius: 6px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.btn-store:hover {
+  transform: translateY(4px);
+}
+
+.btn-store--green {
+  background-color: var(--color-green);
+  color: var(--color-beige);
+}
+
+/* =========================================
+   FV（ファーストビュー）
+========================================= */
+.fv {
+  position: relative;
+  width: 100%;
+  background-color: var(--color-green);
+}
+
+.fv__inner {
+  display: flex;
+  flex-direction: column;
+}
+
+/* SP版：女性の写真エリアだけで画面いっぱい（100svh） */
+.fv__visual {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+}
+
+.fv__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* タイトル共通 */
+.fv__title {
+  font-family: var(--font-deco);
+  font-weight: 400;
+  color: var(--color-beige);
+  line-height: 1.15;
+  text-align: center;
+}
+
+.fv__title span {
+  display: block;
+}
+
+/* SP用タイトル（女性写真の下部に配置） */
+.fv__title--sp {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 42px;
+  padding: 0 20px;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.3);
+}
+
+.fv__title--sp span {
+  font-size: clamp(3rem, 13vw, 4rem);
+  margin-bottom: 8px;
+}
+
+.fv__title--pc {
+  display: none;
+}
+
+/* 緑の雪景色エリア（文字なしの背景画像を使用） */
+.fv__snow-area {
+  position: relative;
+  width: 100%;
+  background-image: url('../images/fv-snow.jpg');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  padding: 54px 20px 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 下部の緑背景へ自然につながるグラデーション */
+.fv__snow-area::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 36px;
+  background: linear-gradient(to bottom, rgba(54, 66, 44, 0), var(--color-green));
+  pointer-events: none;
+}
+
+/* Scroll インジケーター */
+.fv__scroll {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.fv__scroll-circle {
+  position: absolute;
+  inset: 0;
+  border: 1px dashed rgba(255, 243, 226, 0.65);
+  border-radius: 50%;
+  animation: rotateCircle 24s linear infinite;
+}
+
+@keyframes rotateCircle {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.fv__scroll-text {
+  font-family: var(--font-deco);
+  font-size: 1.15rem;
+  color: var(--color-beige);
+  padding-left: 14px;
+}
+
+.fv__scroll-arrow {
+  position: absolute;
+  top: -16px;
+  left: 25px;
+  width: 1px;
+  height: 76px;
+  background-color: rgba(255, 243, 226, 0.75);
+}
+
+.fv__scroll-arrow::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 10px;
+  height: 1px;
+  background-color: rgba(255, 243, 226, 0.75);
+  transform-origin: left bottom;
+  transform: rotate(-45deg);
+}
+
+/* PC版：左右2分割でFV全体が画面いっぱい（100vh） */
+@media (min-width: 768px) {
+  .fv__inner {
+    flex-direction: row;
+    align-items: stretch;
+    height: 100vh;
+    min-height: 620px;
+  }
+
+  .fv__visual {
+    width: 52%;
+    height: 100%;
+  }
+
+  .fv__title--sp {
+    display: none;
+  }
+
+  .fv__snow-area {
+    width: 48%;
+    height: 100%;
+    padding: 40px;
+  }
+
+  .fv__title--pc {
+    display: block;
+    z-index: 1;
+  }
+
+  .fv__title--pc span {
+    font-size: clamp(3.4rem, 5.2vw, 5.2rem);
+    margin-bottom: 32px;
+  }
+
+  .fv__scroll {
+    margin-top: clamp(40px, 7vh, 75px);
+  }
+}
+
+/* =========================================
+   キャッチコピー・導入セクション
+========================================= */
+.intro {
+  padding: 50px 24px 60px;
+}
+
+.intro__inner {
+  position: relative;
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.intro__text-wrap {
+  text-align: center;
+  z-index: 1;
+}
+
+.intro__text {
+  font-size: 0.9375rem; /* SP: 15px */
+  line-height: 2.1;
+}
+
+.intro__text + .intro__text {
+  margin-top: 28px;
+}
+
+/* SPでのオーナメント配置（テキストの下に左右並び） */
+.intro__ornament {
+  width: 115px;
+  pointer-events: none;
+}
+
+.intro__ornament--left {
+  order: 2;
+  align-self: flex-start;
+  margin-top: -40px;
+  margin-left: 8%;
+  /* position: absolute;
+  bottom: 0; */
+}
+
+.intro__ornament--right {
+  order: 1;
+  align-self: flex-end;
+  margin-top: 30px;
+  margin-right: 8%;
+}
+
+@media (min-width: 768px) {
+  .intro {
+    padding: 120px 40px 100px;
+  }
+
+  .intro__inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .intro__text-wrap {
+    flex: 1;
+    padding: 40px 20px 0;
+  }
+
+  .intro__text {
+    font-size: 1rem; /* PC: 16px */
+    line-height: 2.2;
+  }
+
+  .intro__ornament {
+    width: 150px;
+    margin: 0;
+  }
+
+  .intro__ornament--left {
+    order: 0;
+    margin-top: 30px;
+    /* position: static; */
+  }
+
+  .intro__ornament--right {
+    order: 0;
+    margin-top: 0;
+  }
+}
+
+/* =========================================
+   アイテム一覧（01〜05 ページ内リンク）
+========================================= */
+.item-nav {
+  padding: 20px 24px 40px;
+}
+
+.item-nav__list {
+  max-width: 980px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px 20px;
+}
+
+.item-nav__link {
+  display: block;
+}
+
+.item-nav__thumb-wrap {
+  position: relative;
+}
+
+.item-nav__thumb {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 14px;
+  border: 1.5px solid var(--color-beige);
+  overflow: hidden;
+  transition: border-color 0.35s ease;
+}
+
+.item-nav__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.item-nav__num {
+  position: absolute;
+  right: -14px;
+  bottom: -14px;
+  font-family: var(--font-deco);
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--color-beige);
+  text-shadow: 0 2px 6px rgba(54, 66, 44, 0.7);
+  transition: color 0.35s ease;
+}
+
+.item-nav__title {
+  margin-top: 16px;
+  font-family: var(--font-en);
+  font-size: 0.8125rem; /* 13px */
+  line-height: 1.45;
+  text-align: center;
+  color: var(--color-beige);
+  transition: color 0.35s ease;
+}
+
+/* ホバー時のエフェクト */
+.item-nav__link:hover .item-nav__thumb {
+  border-color: var(--color-red);
+}
+
+.item-nav__link:hover .item-nav__thumb img {
+  transform: scale(1.08);
+}
+
+.item-nav__link:hover .item-nav__num,
+.item-nav__link:hover .item-nav__title {
+  color: var(--color-red);
+}
+
+@media (min-width: 768px) {
+  .item-nav {
+    padding: 40px 40px 60px;
+  }
+
+  .item-nav__list {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 28px;
+  }
+
+  .item-nav__num {
+    font-size: 2.8rem;
+  }
+}
+
+/* スクロール連動の縦点線 */
+.scroll-dots {
+  width: 4px;
+  height: 120px;
+  margin: 60px auto 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.scroll-dots__line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(circle, var(--color-beige) 1.5px, transparent 1.5px);
+  background-size: 4px 12px;
+  background-repeat: repeat-y;
+  clip-path: inset(0 0 100% 0);
+}
+
+/* =========================================
+   PC版 右サイド固定セクションリンク
+========================================= */
+.collections-wrapper {
+  position: relative;
+}
+
+.side-nav {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .side-nav {
+    position: fixed;
+    top: 50%;
+    right: 28px;
+    transform: translateY(-50%);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+  }
+
+  .side-nav.is-visible {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .side-nav__label {
+    font-family: var(--font-deco);
+    font-size: 0.95rem;
+    color: var(--color-beige);
+    writing-mode: vertical-rl;
+    letter-spacing: 0.08em;
+    margin-bottom: 14px;
+    position: relative;
+    padding-bottom: 40px;
+  }
+
+  .side-nav__label::after {
+    content: '';
+    background: url(../images/star.svg);
+    background-repeat: no-repeat;
+    position: absolute;
+    bottom: 6px;
+    left: 57%;
+    transform: translateX(-50%);
+    width: 15px;
+    height: 16px;
+  }
+
+  .side-nav__list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .side-nav__link {
+    position: relative;
+    display: inline-block;
+    font-family: var(--font-en);
+    font-size: 0.875rem;
+    letter-spacing: 0.05em;
+    color: var(--color-beige);
+    writing-mode: vertical-rl;
+    margin-right: -2px;
+    transition: color 0.3s ease;
+  }
+
+  .side-nav__link::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1.5px;
+    height: 100%;
+    background-color: var(--color-red);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.35s ease;
+  }
+
+  .side-nav__link:hover,
+  .side-nav__link.is-active {
+    color: var(--color-red);
+  }
+
+  .side-nav__link:hover::after,
+  .side-nav__link.is-active::after {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+}
+
+/* =========================================
+   Collection 各セクション共通
+========================================= */
+.collection {
+  padding: 50px 24px 70px;
+}
+
+.collection__inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.collection__main-img {
+  position: relative;
+  width: 100%;
+}
+
+.collection__main-img img {
+  width: 100%;
+  display: block;
+}
+
+/* Collection 01 のシャドウ */
+.has-shadow {
+  box-shadow: 10px 10px var(--color-red);
+}
+
+/* Collection 02 の実線赤枠 */
+.has-solid-border-shift::after {
+  content: '';
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--color-red);
+  pointer-events: none;
+}
+
+/* Collection 03 の内側点線赤枠 */
+.has-dashed-border::after {
+  content: '';
+  position: absolute;
+  inset: 0px;
+  border: 6px dashed var(--color-red);
+  pointer-events: none;
+}
+
+/* Collection 04 の内側実線赤枠 */
+.has-solid-border::after {
+  content: '';
+  position: absolute;
+  inset: 0px;
+  border: 6px solid var(--color-red);
+  pointer-events: none;
+}
+
+/* Collection 05 のL字赤フレーム */
+.has-corner-frame::after {
+  content: '';
+  position: absolute;
+  right: -12px;
+  bottom: -12px;
+  width: 80px;
+  height: 80px;
+  border-right: 4px solid var(--color-red);
+  border-bottom: 4px solid var(--color-red);
+  pointer-events: none;
+}
+
+.collection__body {
+  margin-top: 32px;
+}
+
+.collection__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.collection__num-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  padding-bottom: 4px;
+}
+
+.collection__sub {
+  font-family: var(--font-deco);
+  font-size: 0.9rem;
+  line-height: 1.2;
+  padding-bottom: 12px;
+  margin-bottom: 6px;
+  background-image: linear-gradient(to right, var(--color-beige) 4px, transparent 4px);
+  background-position: left bottom;
+  background-size: 8px 1px;
+  background-repeat: repeat-x;
+}
+
+.collection__num {
+  font-family: var(--font-deco);
+  font-size: 2.6rem;
+  line-height: 1.1;
+  margin-top: 2px;
+}
+
+.collection__title {
+  font-size: 1.15rem; /* SP: 18.4px */
+  font-weight: 400;
+  line-height: 1.65;
+  padding-top: 4px;
+}
+
+.collection__desc {
+  margin-top: 22px;
+  font-size: 0.9375rem; /* SP: 15px */
+  line-height: 1.95;
+  background-image: linear-gradient(to right, var(--color-beige) 4px, transparent 4px);
+  background-position: left bottom;
+  background-size: 12px 1px;
+  background-repeat: repeat-x;
+  padding-bottom: 32px;
+}
+
+/* 商品写真＆価格リスト（SPは縦並び・大きめ、PCは横並び・コンパクト） */
+.collection__product {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ONLINE STOREボタンの表示崩れ防止 */
+@media (max-width: 1097px) {
+  .collection__product {
+    flex-direction: column !important; 
+  }
+}
+
+.collection__product-img {
+  width: 100%;
+}
+
+.collection__product-img img {
+  width: 100%;
+  object-fit: cover;
+}
+
+.collection__price-list {
+  font-family: var(--font-en);
+  font-size: 0.875rem; /* 14px */
+  line-height: 1.75;
+}
+
+.collection__product-info .btn-store {
+  margin-top: 16px;
+}
+
+/* PCレイアウト（768px以上） */
+@media (min-width: 768px) {
+  .collection {
+    padding: 90px 40px 110px;
+  }
+
+  .collection__inner {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 60px;
+  }
+
+  .collection--reverse .collection__inner {
+    flex-direction: row-reverse;
+  }
+
+  .collection__main-img {
+    width: 48%;
+  }
+
+  .collection--01 .collection__main-img {
+    width: 52%;
+    /* left: calc(-1*(100vw - 1040px)/2); */
+  }
+
+  .collection--01 .collection__body {
+    width: 42%;
+  }
+
+  .collection__body {
+    width: 45%;
+    margin-top: 0;
+  }
+
+  .collection__title {
+    font-size: 1.25rem; /* 20px */
+  }
+
+  .collection__desc {
+    font-size: 1rem; /* 16px */
+  }
+
+  /* PC版の商品写真サイズ調整 */
+  .collection__product {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 24px;
+    margin-top: 36px;
+  }
+
+  .collection__product-img {
+    width: 145px;
+    flex-shrink: 0;
+  }
+
+  .collection__price-list {
+    font-size: 0.9375rem; /* 15px */
+  }
+}
+
+/* =========================================
+   Collection 01：画面左端から表示＆文章と並べる調整
+========================================= */
+.collection--01 {
+  position: relative;
+  overflow-x: clip; /* 枠線やはみ出しによる横スクロール防止 */
+}
+
+@media (min-width: 768px) {
+  .collection--01 {
+    padding-left: 0;
+    padding-right: 40px;
+  }
+
+  .collection--01 .collection__inner {
+    max-width: none;
+    margin: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: start;
+    justify-content: flex-start;
+    gap: clamp(32px, 4.5vw, 68px);
+  }
+
+  /* 画面左端から始まるメイン写真（横幅を広めに確保） */
+  .collection--01 .collection__main-img {
+    flex: 0 0 auto;
+    width: min(80vw, 58%);
+    margin-left: 0;
+  }
+
+  /* 文章エリアは残りの幅に収め、右サイドナビと被らないよう余白を確保 */
+  .collection--01 .collection__body {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    max-width: 440px;
+    margin-top: 0;
+    padding-right: 48px; /* 1024px以上の右サイドナビとの干渉防止 */
+  }
+}
+
+/* =========================================
+   Collection 02 上部の2枚つながり写真
+========================================= */
+.collection-banner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px 24px 0;
+  margin-bottom: 60px;
+}
+
+.collection-banner img {
+  width: 100%;
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .collection-banner {
+    padding: 40px 40px 20px;
+    margin-bottom: 120px;
+  }
+}
+
+/* =========================================
+   Collection 05 上部のスクロール拡大写真
+========================================= */
+.collection-zoom-banner {
+  max-width: 960px;
+  margin: 0 auto 50px;
+  overflow: hidden;
+}
+
+.collection-zoom-banner img {
+  width: 100%;
+  display: block;
+  transform: scale(1);
+  transform-origin: center center;
+  will-change: transform;
+}
+
+@media (min-width: 768px) {
+  .collection-zoom-banner {
+    margin-bottom: 100px;
+  }
+}
+
+/* =========================================
+   パララックス背景エリア（窓・ツリー）
+========================================= */
+.parallax-window {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  clip-path: inset(0);
+}
+
+.parallax-window__bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.parallax-window--01 .parallax-window__bg {
+  background-image: url('../images/parallax-window.jpg');
+}
+
+.parallax-window--02 .parallax-window__bg {
+  background-image: url('../images/parallax-tree.jpg');
+}
+
+@media (min-width: 768px) {
+  .parallax-window {
+    height: 440px;
+  }
+}
+
+/* =========================================
+   Staff / クレジットセクション
+========================================= */
+.staff {
+  background-color: var(--color-beige);
+  color: var(--color-green);
+  padding: 60px 24px 70px;
+}
+
+.staff__inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.staff__heading {
+  font-family: var(--font-footer);
+  font-size: 1.25rem;
+  font-weight: 400;
+  margin-bottom: 24px;
+}
+
+.staff__list {
+  font-family: var(--font-footer);
+  font-size: 0.9375rem; /* 15px */
+  line-height: 2;
+}
+
+.staff__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.staff__info .btn-store {
+  margin-top: 28px;
+}
+
+.staff__img {
+  width: 100%;
+}
+
+.staff__img img {
+  width: 100%;
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .staff {
+    padding: 90px 40px 100px;
+  }
+
+  .staff__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .staff__info {
+    width: 52%;
+  }
+
+  .staff__img {
+    width: 40%;
+  }
+}
+
+/* =========================================
+   フッター
+========================================= */
+.footer {
+  background-color: var(--color-green);
+  color: var(--color-beige);
+  text-align: center;
+  padding: 36px 20px;
+}
+
+.footer__copyright {
+  font-family: var(--font-footer);
+  font-size: 0.75rem; /* 12px */
+  letter-spacing: 0.04em;
+}
+
+/* =========================================
+   スクロールアニメーション（下から上にふわっと表示）
+========================================= */
+.js-fade-up {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: opacity 2.0s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 2.0s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js-fade-up.is-shown {
+  opacity: 1;
+  transform: translateY(0);
+}

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Christmas Collection 2026</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Princess+Sofia&family=Roboto:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ファーストビュー (FV) -->
+  <header class="fv">
+    <div class="fv__inner">
+      <!-- 女性の写真エリア（SPではここだけで100vh画面いっぱい） -->
+      <div class="fv__visual">
+        <img src="images/fv-model.jpg" alt="Christmas Collection 2026 メインビジュアル" class="fv__img">
+        <!-- SP版のみ写真の上にタイトルを重ねる -->
+        <h1 class="fv__title fv__title--sp">
+          <span>Christmas</span>
+          <span>Collection</span>
+          <span>2026</span>
+        </h1>
+      </div>
+
+      <!-- 緑の雪景色背景エリア（PCでは右半分、SPでは写真の下に続く） -->
+      <div class="fv__snow-area">
+        <!-- PC版のみ右エリア内にタイトルを配置 -->
+        <h1 class="fv__title fv__title--pc">
+          <span>Christmas</span>
+          <span>Collection</span>
+          <span>2026</span>
+        </h1>
+        <div class="fv__scroll">
+          <div class="fv__scroll-circle"></div>
+          <span class="fv__scroll-text">Scroll</span>
+          <span class="fv__scroll-arrow"></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- キャッチコピー・導入セクション -->
+    <section class="intro">
+      <div class="intro__inner">
+        <img src="images/ornament-left.png" alt="" class="intro__ornament intro__ornament--left">
+        <div class="intro__text-wrap">
+          <p class="intro__text">
+            街に灯りがともり、<br>
+            冷たい空気のなかに、どこか懐かしい冬の匂い。<br>
+            今年も、ぬくもりを纏うクリスマスコレクションが届きました。
+          </p>
+          <p class="intro__text">
+            大切な誰かと笑い合う、かけがえのないひとときに。<br>
+            頑張った自分をそっと労わる、静かな夜に。<br>
+            お気に入りの一着が、あなたの冬に寄り添い、<br>
+            あたたかな記憶を紡ぐお手伝いができますように。
+          </p>
+        </div>
+        <img src="images/ornament-right.png" alt="" class="intro__ornament intro__ornament--right">
+      </div>
+    </section>
+
+    <!-- アイテム一覧（ページ内リンク 01〜05） -->
+    <nav class="item-nav" aria-label="コレクション一覧">
+      <ul class="item-nav__list">
+        <li class="item-nav__item">
+          <a href="#collection01" class="item-nav__link">
+            <div class="item-nav__thumb-wrap">
+              <div class="item-nav__thumb">
+                <img src="images/item01-thumb.jpg" alt="A Red Plaid Dress & a Brown Vest">
+              </div>
+              <span class="item-nav__num">01</span>
+            </div>
+            <p class="item-nav__title">A Red Plaid Dress &amp;<br>a Brown Vest</p>
+          </a>
+        </li>
+        <li class="item-nav__item">
+          <a href="#collection02" class="item-nav__link">
+            <div class="item-nav__thumb-wrap">
+              <div class="item-nav__thumb">
+                <img src="images/item02-thumb.jpg" alt="Floral Skirt & Ruffled Blouse">
+              </div>
+              <span class="item-nav__num">02</span>
+            </div>
+            <p class="item-nav__title">Floral Skirt &amp;<br>Ruffled Blouse</p>
+          </a>
+        </li>
+        <li class="item-nav__item">
+          <a href="#collection03" class="item-nav__link">
+            <div class="item-nav__thumb-wrap">
+              <div class="item-nav__thumb">
+                <img src="images/item03-thumb.jpg" alt="A Khaki Dress & A Brown Coat">
+              </div>
+              <span class="item-nav__num">03</span>
+            </div>
+            <p class="item-nav__title">A Khaki Dress &amp;<br>A Brown Coat</p>
+          </a>
+        </li>
+        <li class="item-nav__item">
+          <a href="#collection04" class="item-nav__link">
+            <div class="item-nav__thumb-wrap">
+              <div class="item-nav__thumb">
+                <img src="images/item04-thumb.jpg" alt="A Dark Red Cardigan & A White Dress">
+              </div>
+              <span class="item-nav__num">04</span>
+            </div>
+            <p class="item-nav__title">A Dark Red Cardigan<br>&amp; A White Dress</p>
+          </a>
+        </li>
+        <li class="item-nav__item">
+          <a href="#collection05" class="item-nav__link">
+            <div class="item-nav__thumb-wrap">
+              <div class="item-nav__thumb">
+                <img src="images/item05-thumb.jpg" alt="Ruffled Sleeve Jacket & Gray Pants">
+              </div>
+              <span class="item-nav__num">05</span>
+            </div>
+            <p class="item-nav__title">Ruffled Sleeve Jacket<br>&amp; Gray Pants</p>
+          </a>
+        </li>
+      </ul>
+
+      <!-- スクロール連動の縦点線 -->
+      <div class="scroll-dots" aria-hidden="true">
+        <div class="scroll-dots__line"></div>
+      </div>
+    </nav>
+
+    <!-- コレクション領域（右サイド固定ナビの表示範囲） -->
+    <div class="collections-wrapper">
+
+      <!-- PC版 右サイド固定セクションリンク -->
+      <aside class="side-nav" aria-label="セクションナビゲーション">
+        <p class="side-nav__label">Collection</p>
+        <ul class="side-nav__list">
+          <li class="side-nav__item"><a href="#collection01" class="side-nav__link" data-target="collection01">01</a></li>
+          <li class="side-nav__item"><a href="#collection02" class="side-nav__link" data-target="collection02">02</a></li>
+          <li class="side-nav__item"><a href="#collection03" class="side-nav__link" data-target="collection03">03</a></li>
+          <li class="side-nav__item"><a href="#collection04" class="side-nav__link" data-target="collection04">04</a></li>
+          <li class="side-nav__item"><a href="#collection05" class="side-nav__link" data-target="collection05">05</a></li>
+        </ul>
+      </aside>
+
+      <!-- Collection 01 -->
+      <section id="collection01" class="collection collection--01">
+        <div class="collection__inner">
+          <div class="collection__main-img js-fade-up has-shadow">
+            <img src="images/item01-main.jpg" alt="聖夜に物語を紐解く 白襟と赤チェックのワンピース">
+          </div>
+          <div class="collection__body">
+            <div class="collection__header">
+              <div class="collection__num-box">
+                <span class="collection__sub">Collection</span>
+                <span class="collection__num">01</span>
+              </div>
+              <h2 class="collection__title">聖夜に物語を紐解く<br>白襟と赤チェックのワンピース</h2>
+            </div>
+            <p class="collection__desc">
+              深みのあるタータンチェックが目を惹く、クラシカルなワンピース。きちんと感のある白の小さな襟と、袖口から覗く繊細なレースがアンティークな気分を高めます。あたたかなベストを重ねれば、キャンドルの灯りのもとで静かに読書を楽しむ聖夜にぴったりの装いに。
+            </p>
+            <div class="collection__product">
+              <div class="collection__product-img">
+                <img src="images/item01-product.jpg" alt="One-piece, Blouse, Vest">
+              </div>
+              <div class="collection__product-info">
+                <ul class="collection__price-list">
+                  <li>One-piece ¥9,350 (tax incl.)</li>
+                  <li>Blouse ¥5,280 (tax incl.)</li>
+                  <li>Vest ¥7,150 (tax incl.)</li>
+                </ul>
+                <a href="#none" class="btn-store">ONLINE STORE</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Collection 02 -->
+      <section id="collection02" class="collection collection--02 collection--reverse">
+        <!-- 上部の2枚つながり写真 -->
+        <div class="collection-banner js-fade-up">
+          <img src="images/item02-pair.jpg" alt="Collection 02 コーディネートイメージ">
+        </div>
+        
+        <div class="collection__inner">
+          <div class="collection__main-img js-fade-up has-solid-border-shift">
+            <img src="images/item02-main.jpg" alt="ぬくもりを纏う手編み風ニットとアンティーク花柄スカート">
+          </div>
+          <div class="collection__body">
+            <div class="collection__header">
+              <div class="collection__num-box">
+                <span class="collection__sub">Collection</span>
+                <span class="collection__num">02</span>
+              </div>
+              <h2 class="collection__title">ぬくもりを纏う手編み風ニットと<br>アンティーク花柄スカート</h2>
+            </div>
+            <p class="collection__desc">
+              繊細なレースをあしらった生成りのブラウスに、ざっくりとしたローゲージのニットカーディガンを重ねた温もりあふれるスタイル。ボトムスには淡い色合いのアンティーク風花柄スカートを合わせ、ノスタルジックな冬の装いに。
+            </p>
+            <div class="collection__product">
+              <div class="collection__product-img">
+                <img src="images/item02-product.jpg" alt="Blouse, Skirt, Cardigan">
+              </div>
+              <div class="collection__product-info">
+                <ul class="collection__price-list">
+                  <li>Blouse ¥6,280 (tax incl.)</li>
+                  <li>Skirt ¥8,480 (tax incl.)</li>
+                  <li>Cardigan ¥4,150 (tax incl.)</li>
+                </ul>
+                <a href="#none" class="btn-store">ONLINE STORE</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- パララックス背景 1（窓の写真） -->
+      <div class="parallax-window parallax-window--01" aria-hidden="true">
+        <div class="parallax-window__bg"></div>
+      </div>
+
+      <!-- Collection 03 -->
+      <section id="collection03" class="collection collection--03">
+        <div class="collection__inner">
+          <div class="collection__main-img js-fade-up has-dashed-border">
+            <img src="images/item03-main.jpg" alt="雪の石畳を軽やかに歩く 深緑ワンピースとロングコート">
+          </div>
+          <div class="collection__body">
+            <div class="collection__header">
+              <div class="collection__num-box">
+                <span class="collection__sub">Collection</span>
+                <span class="collection__num">03</span>
+              </div>
+              <h2 class="collection__title">雪の石畳を軽やかに歩く<br>深緑ワンピースとロングコート</h2>
+            </div>
+            <p class="collection__desc">
+              風合い豊かなワッフル地のオリーブグリーンワンピースに、起毛感のあるブラウンのロングコートを羽織った冬のレイヤードスタイル。首元にボリュームのある黒のニットマフラーを巻けば、防寒もばっちり。キャメル色のブーツを合わせて雪の日のお出かけもあたたかく。
+            </p>
+            <div class="collection__product">
+              <div class="collection__product-img">
+                <img src="images/item03-product.jpg" alt="One-piece, Coat, Muffler, Boots">
+              </div>
+              <div class="collection__product-info">
+                <ul class="collection__price-list">
+                  <li>One-piece ¥6,250 (tax incl.)</li>
+                  <li>Coat ¥7,480 (tax incl.)</li>
+                  <li>Muffler ¥3,150 (tax incl.)</li>
+                  <li>Boots ¥6,950 (tax incl.)</li>
+                </ul>
+                <a href="#none" class="btn-store">ONLINE STORE</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Collection 04 -->
+      <section id="collection04" class="collection collection--04 collection--reverse">
+        <div class="collection__inner">
+          <div class="collection__main-img js-fade-up has-solid-border">
+            <img src="images/item04-main.jpg" alt="もみの木香る冬の街へ 深紅カーデとレースのワンピース">
+          </div>
+          <div class="collection__body">
+            <div class="collection__header">
+              <div class="collection__num-box">
+                <span class="collection__sub">Collection</span>
+                <span class="collection__num">04</span>
+              </div>
+              <h2 class="collection__title">もみの木香る冬の街へ<br>深紅カーデとレースのワンピース</h2>
+            </div>
+            <p class="collection__desc">
+              胸元の繊細なレースと立ち襟がクラシカルな生成りのロングワンピースに、こっくりとした深紅のローゲージカーディガンを羽織った主役級スタイル。ぽわんとした袖のボリューム感や大きなボタンが愛らしいアクセントに。心躍るホリデーの装いに仕上げました。
+            </p>
+            <div class="collection__product">
+              <div class="collection__product-img">
+                <img src="images/item04-product.jpg" alt="One-piece, Cardigan">
+              </div>
+              <div class="collection__product-info">
+                <ul class="collection__price-list">
+                  <li>One-piece ¥8,350 (tax incl.)</li>
+                  <li>Cardigan ¥6,150 (tax incl.)</li>
+                </ul>
+                <a href="#none" class="btn-store">ONLINE STORE</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Collection 05 -->
+      <section id="collection05" class="collection collection--05">
+        <!-- スクロールで中身が拡大する横長バナー -->
+        <div class="collection-zoom-banner js-scroll-zoom">
+          <img src="images/item05-top.jpg" alt="Collection 05 イメージ">
+        </div>
+
+        <div class="collection__inner">
+          <div class="collection__main-img js-fade-up has-corner-frame">
+            <img src="images/item05-main.jpg" alt="粉雪舞う森に溶け込む かぎ針レース襟のコートスタイル">
+          </div>
+          <div class="collection__body">
+            <div class="collection__header">
+              <div class="collection__num-box">
+                <span class="collection__sub">Collection</span>
+                <span class="collection__num">05</span>
+              </div>
+              <h2 class="collection__title">粉雪舞う森に溶け込む<br>かぎ針レース襟のコートスタイル</h2>
+            </div>
+            <p class="collection__desc">
+              素朴な風合いのカーキブラウンのコートに、手編みのようなかぎ針編みの白レースを贅沢にあしらった一着。青い花柄刺繍のスカーフとベレー帽を添えてレトロな表情に。あたたかなウール調のタックパンツを合わせた、冬の森のお散歩コーデです。
+            </p>
+            <div class="collection__product">
+              <div class="collection__product-img">
+                <img src="images/item05-product.jpg" alt="Coat, Blouse, Pants, Scarf">
+              </div>
+              <div class="collection__product-info">
+                <ul class="collection__price-list">
+                  <li>Coat ¥9,500 (tax incl.)</li>
+                  <li>Blouse ¥5,250 (tax incl.)</li>
+                  <li>Pants ¥4,490 (tax incl.)</li>
+                  <li>Scarf ¥4,150 (tax incl.)</li>
+                </ul>
+                <a href="#none" class="btn-store">ONLINE STORE</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /.collections-wrapper -->
+
+    <!-- パララックス背景 2（クリスマスツリーの写真） -->
+    <div class="parallax-window parallax-window--02" aria-hidden="true">
+      <div class="parallax-window__bg"></div>
+    </div>
+
+    <!-- Staff / クレジットセクション -->
+    <section class="staff">
+      <div class="staff__inner">
+        <div class="staff__info">
+          <h2 class="staff__heading">Staff</h2>
+          <dl class="staff__list">
+            <div class="staff__row">
+              <dt>Photograph :</dt>
+              <dd>IKUE SATO</dd>
+            </div>
+            <div class="staff__row">
+              <dt>Styling :</dt>
+              <dd>MIO TAKAHASHI</dd>
+            </div>
+            <div class="staff__row">
+              <dt>Hair and Make up :</dt>
+              <dd>YOKO SAITO</dd>
+            </div>
+            <div class="staff__row">
+              <dt>Model :</dt>
+              <dd>XZY Production</dd>
+            </div>
+            <div class="staff__row">
+              <dt>Art Direction :</dt>
+              <dd>YOSHIE SHIMIZU (abc-corporation)</dd>
+            </div>
+          </dl>
+          <a href="#none" class="btn-store btn-store--green">ONLINE STORE</a>
+        </div>
+        <div class="staff__img">
+          <img src="images/staff-photo.jpg" alt="Staff セクションイメージ">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- フッター -->
+  <footer class="footer">
+    <p class="footer__copyright">&copy; Copyright K.Taguchi Portfolio Site All Rights Reserved.</p>
+  </footer>
+
+  <!-- jQuery & JS -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
